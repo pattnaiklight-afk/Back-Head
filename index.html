@@ -153,6 +153,13 @@ window.onload=function(){
   }
   let saved=localStorage.getItem('lastBill');
   if(saved && location.search.includes('billing=1')){currentBill=JSON.parse(saved);showBill(currentBill);}
+{
+  let billParam=params.get('bill');
+  if(billParam){
+    try{currentBill=JSON.parse(decodeURIComponent(escape(atob(billParam))));showBill(currentBill);return;}catch(e){}
+  }
+  let saved=localStorage.getItem('lastBill');
+  if(saved && location.search.includes('billing=1')){currentBill=JSON.parse(saved);showBill(currentBill);}
 };
 </script>
 </body>

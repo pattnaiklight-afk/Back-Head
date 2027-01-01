@@ -49,16 +49,12 @@ button{width:100%;padding:15px;margin:7px 0;border:0;border-radius:10px;font-siz
 <div class="qr"><img id="qrImg"><p>Scan karke Payment Karein<br><b>UPI: 9960451827@okbizaxis</b></p></div>
 <p style="text-align:center">Thank You! Visit Again - Rewards Point Added</p>
 </div>
-<div id="shareButtons">
-<button id="waBtn" class="green" onclick="sendWhatsApp()">📱 Customer Ke WhatsApp Pe Bill Bhejo</button>
-<button id="copyBtn" class="grey" onclick="copyLink()">🔗 Bill Link Copy Karo</button>
-<button id="downloadBtn" class="black" onclick="window.print()">⬇️ Download PDF / Print</button>
-<button id="newBtn" class="grey" onclick="newBill()">➕ Naya Bill Banao</button>
-</div>
+<div id="shareButtons"></div>
 </div>
 </div>
 <script>
 let params = new URLSearchParams(location.search);
+let isCustomer = params.get('bill') ? true : false;
 let code = params.get('code') || 'BILL-001';
 document.getElementById('qrCode').innerText = 'Billing QR: ' + code;
 let currentBill = null;
@@ -105,16 +101,10 @@ function makeBill(){
 function showBill(b){
   document.getElementById('formBox').style.display = 'none';
   document.getElementById('billBox').style.display = 'block';
-  if(params.get('bill')){
-    document.getElementById('waBtn').style.display = 'none';
-    document.getElementById('copyBtn').style.display = 'none';
-    document.getElementById('newBtn').style.display = 'none';
-    document.getElementById('downloadBtn').style.display = 'block';
+  if(isCustomer){
+    document.getElementById('shareButtons').innerHTML = '<button class="black" onclick="window.print()">⬇️ Download PDF / Print</button>';
   } else {
-    document.getElementById('waBtn').style.display = 'block';
-    document.getElementById('copyBtn').style.display = 'block';
-    document.getElementById('newBtn').style.display = 'block';
-    document.getElementById('downloadBtn').style.display = 'block';
+    document.getElementById('shareButtons').innerHTML = '<button class="green" onclick="sendWhatsApp()">📱 Customer Ke WhatsApp Pe Bill Bhejo</button><button class="grey" onclick="copyLink()">🔗 Bill Link Copy Karo</button><button class="black" onclick="window.print()">⬇️ Download PDF / Print</button><button class="grey" onclick="newBill()">➕ Naya Bill Banao</button>';
   }
   document.getElementById('billNo').innerText = 'Bill No: ' + b.code;
   document.getElementById('billDate').innerText = 'Date: ' + (b.date || new Date().toLocaleDateString('en-IN'));

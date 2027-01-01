@@ -50,10 +50,10 @@ button{width:100%;padding:15px;margin:7px 0;border:0;border-radius:10px;font-siz
 <p style="text-align:center">Thank You! Visit Again - Rewards Point Added</p>
 </div>
 <div id="shareButtons">
-<button class="green" onclick="sendWhatsApp()">📱 Customer Ke WhatsApp Pe Bill Bhejo</button>
-<button class="grey" onclick="copyLink()">🔗 Bill Link Copy Karo</button>
-<button class="black" onclick="window.print()">⬇️ Download PDF / Print</button>
-<button class="grey" onclick="newBill()">➕ Naya Bill Banao</button>
+<button id="waBtn" class="green" onclick="sendWhatsApp()">📱 Customer Ke WhatsApp Pe Bill Bhejo</button>
+<button id="copyBtn" class="grey" onclick="copyLink()">🔗 Bill Link Copy Karo</button>
+<button id="downloadBtn" class="black" onclick="window.print()">⬇️ Download PDF / Print</button>
+<button id="newBtn" class="grey" onclick="newBill()">➕ Naya Bill Banao</button>
 </div>
 </div>
 </div>
@@ -106,9 +106,15 @@ function showBill(b){
   document.getElementById('formBox').style.display = 'none';
   document.getElementById('billBox').style.display = 'block';
   if(params.get('bill')){
-    document.getElementById('shareButtons').style.display = 'none';
+    document.getElementById('waBtn').style.display = 'none';
+    document.getElementById('copyBtn').style.display = 'none';
+    document.getElementById('newBtn').style.display = 'none';
+    document.getElementById('downloadBtn').style.display = 'block';
   } else {
-    document.getElementById('shareButtons').style.display = 'block';
+    document.getElementById('waBtn').style.display = 'block';
+    document.getElementById('copyBtn').style.display = 'block';
+    document.getElementById('newBtn').style.display = 'block';
+    document.getElementById('downloadBtn').style.display = 'block';
   }
   document.getElementById('billNo').innerText = 'Bill No: ' + b.code;
   document.getElementById('billDate').innerText = 'Date: ' + (b.date || new Date().toLocaleDateString('en-IN'));

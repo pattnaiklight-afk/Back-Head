@@ -33,11 +33,8 @@ button{width:100%;padding:13px;margin:6px 0;border:0;border-radius:8px;font-size
 
 <div id="formBox">
 <form autocomplete="off">
-<input id="custName" placeholder="Customer / Shop Name" autocomplete="off">
-<input id="custMobile" placeholder="Mobile Number" autocomplete="off">
-<input id="itemName" placeholder="Item Name" value="Standoff Box (36 Pc)" autocomplete="off">
-<input id="qty" type="number" placeholder="Qty Box" value="3">
-<input id="price" type="number" placeholder="Price Per Box" value="457.63">
+<<input id="custName" name="bh_cust_xyz123" placeholder="Customer / Shop Name" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly')">
+<input id="custMobile" name="bh_mob_xyz123" placeholder="Mobile Number" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly')">
 </form>
 <button class="blue" onclick="makeBill()">Bill Banao</button>
 </div>
@@ -100,16 +97,8 @@ function sendWhatsApp(){
 }
 function copyLink(){navigator.clipboard.writeText(location.href).then(()=>{alert('Link Copy Ho Gaya!'));}
 function newBill(){
-  document.getElementById('custName').value='';
-  document.getElementById('custMobile').value='';
-  document.getElementById('itemName').value='Standoff Box (36 Pc)';
-  document.getElementById('qty').value='3';
-  document.getElementById('price').value='457.63';
-  localStorage.removeItem('lastBill');
-  document.getElementById('billBox').style.display='none';
-  document.getElementById('formBox').style.display='block';
-  history.replaceState(null,'',location.pathname);
-  location.reload();
+  localStorage.clear();
+  location.href = location.pathname + '?new=' + Date.now();
 }
 window.onload=function(){
   let saved=localStorage.getItem('lastBill');

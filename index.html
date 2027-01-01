@@ -49,10 +49,12 @@ button{width:100%;padding:15px;margin:7px 0;border:0;border-radius:10px;font-siz
 <div class="qr"><img id="qrImg"><p>Scan karke Payment Karein<br><b>UPI: 9960451827@okbizaxis</b></p></div>
 <p style="text-align:center">Thank You! Visit Again - Rewards Point Added</p>
 </div>
+<div id="shareButtons">
 <button class="green" onclick="sendWhatsApp()">📱 Customer Ke WhatsApp Pe Bill Bhejo</button>
 <button class="grey" onclick="copyLink()">🔗 Bill Link Copy Karo</button>
 <button class="black" onclick="window.print()">⬇️ Download PDF / Print</button>
 <button class="grey" onclick="newBill()">➕ Naya Bill Banao</button>
+</div>
 </div>
 </div>
 <script>
@@ -60,7 +62,6 @@ let params = new URLSearchParams(location.search);
 let code = params.get('code') || 'BILL-001';
 document.getElementById('qrCode').innerText = 'Billing QR: ' + code;
 let currentBill = null;
-
 function autoFill(){
   let mob = document.getElementById('shopMobile').value.trim();
   if(mob.length == 10){
@@ -99,12 +100,16 @@ function makeBill(){
   let all = JSON.parse(localStorage.getItem('customers') || '{}');
   all[mobile] = {shop:shop, owner:owner, address:address, pin:pin, gst:gst};
   localStorage.setItem('customers', JSON.stringify(all));
-  localStorage.setItem('lastBill', JSON.stringify(currentBill));
   showBill(currentBill);
 }
 function showBill(b){
   document.getElementById('formBox').style.display = 'none';
   document.getElementById('billBox').style.display = 'block';
+  if(params.get('bill')){
+    document.getElementById('shareButtons').style.display = 'none';
+  } else {
+    document.getElementById('shareButtons').style.display = 'block';
+  }
   document.getElementById('billNo').innerText = 'Bill No: ' + b.code;
   document.getElementById('billDate').innerText = 'Date: ' + (b.date || new Date().toLocaleDateString('en-IN'));
   document.getElementById('bShop').innerText = b.shop;
@@ -132,15 +137,13 @@ function copyLink(){
   navigator.clipboard.writeText(getBillLink(currentBill)).then(function(){ alert('Bill Link Copy Ho Gaya!'); });
 }
 function newBill(){
-  location.href = location.pathname + '?billing=1&code=' + code + '&new=' + Date.now();
+  location.href = location.pathname + '?code=' + code + '&new=' + Date.now();
 }
 window.onload = function(){
   let billParam = params.get('bill');
   if(billParam){
     try{ currentBill = JSON.parse(decodeURIComponent(escape(atob(billParam)))); showBill(currentBill); return; }catch(e){}
   }
-  let saved = localStorage.getItem('lastBill');
-  if(saved && location.search.includes('billing=1')){ currentBill = JSON.parse(saved); showBill(currentBill); }
 };
 </script>
 </body>

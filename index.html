@@ -105,6 +105,8 @@ function copyLink(){
   navigator.clipboard.writeText(location.href).then(()=>{alert('Link Copy Ho Gaya! Ab WhatsApp me paste kar do');});
 }
 function newBill(){
+  document.getElementById('custName').value = '';
+  document.getElementById('custMobile').value = '';
   document.getElementById('billBox').style.display='none';
   document.getElementById('formBox').style.display='block';
   history.replaceState(null,'',location.pathname);

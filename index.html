@@ -107,10 +107,14 @@ let upi='upi://pay?pa=9960451827@okbizaxis&pn=BACK%20HEAD&am='+b.total+'&cu=INR&
 document.getElementById('qrImg').src='https://api.qrserver.com/v1/create-qr-code/?size=180x180&data='+encodeURIComponent(upi);
 }
 function sendWhatsApp(){
-let msg='BACK HEAD Bill: '+(currentBill?currentBill.code:'')+' Total Rs.'+(currentBill?currentBill.total:'')+' Link: '+location.href;
-window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+  let billLink = location.origin + location.pathname + '?billing=1&code=' + code + '&total=' + (currentBill ? currentBill.total : '');
+  let msg = 'BACK HEAD Bill: ' + (currentBill ? currentBill.code : '') + ' Total Rs.' + (currentBill ? currentBill.total : '') + ' Bill Link: ' + billLink;
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
 }
-function copyLink(){navigator.clipboard.writeText(location.href).then(function(){alert('Link Copy Ho Gaya!');});}
+function copyLink(){
+  let billLink = location.origin + location.pathname + '?billing=1&code=' + code + '&shop=' + encodeURIComponent(currentBill ? currentBill.shop : '') + '&total=' + (currentBill ? currentBill.total : '');
+  navigator.clipboard.writeText(billLink).then(function(){alert('Bill Link Copy Ho Gaya! Ab paste kar do');});
+}
 function newBill(){localStorage.clear();location.href=location.pathname+'?billing=1&code='+code+'&new='+Date.now();}
 </script>
 </body>

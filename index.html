@@ -3,11 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BACK HEAD - Billing + ERP</title>
+<title>BACK HEAD - Billing</title>
 <style>
 body{font-family:Arial,sans-serif;background:#f2f2f2;margin:0;padding:15px}
-.card{background:#fff;max-width:600px;margin:auto;padding:20px;border-radius:12px;box-shadow:0 2px 10px #ccc}
-h1{text-align:center;color:#111;margin-bottom:2px}
+.card{background:#fff;max-width:600px;margin:auto;padding:20px;border-radius:12px}
+h1{text-align:center;margin-bottom:2px}
+p.head{text-align:center;margin-top:0}
 input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px;font-size:16px;box-sizing:border-box}
 button{width:100%;padding:13px;margin:6px 0;border:0;border-radius:8px;font-size:16px;cursor:pointer;font-weight:bold}
 .green{background:#25D366;color:#fff}
@@ -17,25 +18,20 @@ button{width:100%;padding:13px;margin:6px 0;border:0;border-radius:8px;font-size
 .right{text-align:right}
 .qr{text-align:center;margin:15px 0}
 .qr img{width:180px;height:180px}
-@media print{
-  button{display:none !important;}
-  #formBox{display:none !important;}
-  body{background:#fff;padding:0;}
-  .card{box-shadow:none;padding:0;border:none}
-  .bill{border:none}
-}
+@media print{button{display:none !important}#formBox{display:none !important}body{background:#fff;padding:0}.card{box-shadow:none;padding:0}.bill{border:none}}
 </style>
 </head>
 <body>
 <div class="card">
 <h1>BACK HEAD</h1>
-<p style="text-align:center;margin-top:0">Santosh elt, Vasai | Billing + QR + Rewards</p>
+<p class="head">Santosh elt, Vasai | Billing + QR + Rewards</p>
 
 <div id="formBox">
-<form autocomplete="off">
-<<input id="custName" name="bh_cust_xyz123" placeholder="Customer / Shop Name" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly')">
-<input id="custMobile" name="bh_mob_xyz123" placeholder="Mobile Number" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly')">
-</form>
+<input id="custName" placeholder="Customer / Shop Name" autocomplete="off">
+<input id="custMobile" placeholder="Mobile Number" autocomplete="off">
+<input id="itemName" placeholder="Item Name" value="Standoff Box (36 Pc)" autocomplete="off">
+<input id="qty" type="number" placeholder="Qty Box" value="3">
+<input id="price" type="number" placeholder="Price Per Box" value="457.63">
 <button class="blue" onclick="makeBill()">Bill Banao</button>
 </div>
 
@@ -45,8 +41,7 @@ button{width:100%;padding:13px;margin:6px 0;border:0;border-radius:8px;font-size
 <p>Santosh elt, Vasai<br>GSTIN: 27ABFFM3929L1ZF<br><b id="billNo"></b> | <span id="billDate"></span></p>
 <hr>
 <p><b>Customer:</b> <span id="bCust"></span><br><b>Mobile:</b> <span id="bMobile"></span></p>
-<table width="100%" cellpadding="6"><tr><th align="left">Item</th><th>Qty</th><th align="right">Amount</th></tr>
-<tr><td id="bItem"></td><td align="center" id="bQty"></td><td align="right" id="bAmt"></td></tr></table>
+<p><b>Item:</b> <span id="bItem"></span> | <b>Qty:</b> <span id="bQty"></span> | <b>Amount:</b> Rs.<span id="bAmt"></span></p>
 <hr>
 <p class="right">Taxable: Rs.<span id="bTaxable"></span><br>CGST 9%: Rs.<span id="bCgst"></span><br>SGST 9%: Rs.<span id="bSgst"></span><br><b>Grand Total: Rs.<span id="bTotal"></span></b></p>
 <div class="qr"><img id="qrImg" src=""><p>Scan karke Payment Karein<br><b>UPI: 9960451827@okbizaxis</b></p></div>
@@ -58,52 +53,56 @@ button{width:100%;padding:13px;margin:6px 0;border:0;border-radius:8px;font-size
 <button class="grey" onclick="newBill()">➕ Naya Bill Banao</button>
 </div>
 </div>
+
 <script>
 let currentBill=null;
 function makeBill(){
-  let name=document.getElementById('custName').value||'Customer';
-  let mob=document.getElementById('custMobile').value||'';
-  let item=document.getElementById('itemName').value;
-  let qty=parseFloat(document.getElementById('qty').value)||1;
-  let price=parseFloat(document.getElementById('price').value)||0;
-  let taxable=qty*price; let cgst=taxable*0.09; let sgst=taxable*0.09; let total=Math.round(taxable+cgst+sgst);
-  let code='BH-BILL-'+String(Math.floor(Math.random()*900)+100);
-  currentBill={name:name,mob:mob,item:item,qty:qty,price:price,taxable:taxable,cgst:cgst,sgst:sgst,total:total,code:code};
-  localStorage.setItem('lastBill',JSON.stringify(currentBill));
-  showBill(currentBill);
-  history.replaceState(null,'',location.pathname+'?billing=1&code='+code);
+let name=document.getElementById('custName').value||'Customer';
+let mob=document.getElementById('custMobile').value||'';
+let item=document.getElementById('itemName').value;
+let qty=parseFloat(document.getElementById('qty').value)||1;
+let price=parseFloat(document.getElementById('price').value)||0;
+let taxable=qty*price;
+let cgst=taxable*0.09;
+let sgst=taxable*0.09;
+let total=Math.round(taxable+cgst+sgst);
+let code='BH-BILL-'+String(Math.floor(Math.random()*900)+100);
+currentBill={name:name,mob:mob,item:item,qty:qty,price:price,taxable:taxable,cgst:cgst,sgst:sgst,total:total,code:code};
+localStorage.setItem('lastBill',JSON.stringify(currentBill));
+showBill(currentBill);
+history.replaceState(null,'',location.pathname+'?billing=1&code='+code);
 }
 function showBill(b){
-  document.getElementById('billBox').style.display='block';
-  document.getElementById('formBox').style.display='none';
-  document.getElementById('billNo').innerText='Bill No: '+b.code;
-  document.getElementById('billDate').innerText='Date: '+new Date().toLocaleDateString('en-IN');
-  document.getElementById('bCust').innerText=b.name;
-  document.getElementById('bMobile').innerText=b.mob;
-  document.getElementById('bItem').innerText=b.item;
-  document.getElementById('bQty').innerText=b.qty;
-  document.getElementById('bAmt').innerText=b.taxable.toFixed(2);
-  document.getElementById('bTaxable').innerText=b.taxable.toFixed(2);
-  document.getElementById('bCgst').innerText=b.cgst.toFixed(2);
-  document.getElementById('bSgst').innerText=b.sgst.toFixed(2);
-  document.getElementById('bTotal').innerText=b.total;
-  let upi='upi://pay?pa=9960451827@okbizaxis&pn=BACK%20HEAD&am='+b.total+'&cu=INR&tn='+b.code;
-  document.getElementById('qrImg').src='https://api.qrserver.com/v1/create-qr-code/?size=180x180&data='+encodeURIComponent(upi);
+document.getElementById('billBox').style.display='block';
+document.getElementById('formBox').style.display='none';
+document.getElementById('billNo').innerText='Bill No: '+b.code;
+document.getElementById('billDate').innerText='Date: '+new Date().toLocaleDateString('en-IN');
+document.getElementById('bCust').innerText=b.name;
+document.getElementById('bMobile').innerText=b.mob;
+document.getElementById('bItem').innerText=b.item;
+document.getElementById('bQty').innerText=b.qty;
+document.getElementById('bAmt').innerText=b.taxable.toFixed(2);
+document.getElementById('bTaxable').innerText=b.taxable.toFixed(2);
+document.getElementById('bCgst').innerText=b.cgst.toFixed(2);
+document.getElementById('bSgst').innerText=b.sgst.toFixed(2);
+document.getElementById('bTotal').innerText=b.total;
+let upi='upi://pay?pa=9960451827@okbizaxis&pn=BACK%20HEAD&am='+b.total+'&cu=INR&tn='+b.code;
+document.getElementById('qrImg').src='https://api.qrserver.com/v1/create-qr-code/?size=180x180&data='+encodeURIComponent(upi);
 }
 function sendWhatsApp(){
-  let link=location.href;
-  let msg='BACK HEAD Bill: '+(currentBill?currentBill.code:'')+' Total Rs.'+(currentBill?currentBill.total:'')+' Link: '+link;
-  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+let link=location.href;
+let msg='BACK HEAD Bill: '+(currentBill?currentBill.code:'')+' Total Rs.'+(currentBill?currentBill.total:'')+' Link: '+link;
+window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
 }
-function copyLink(){navigator.clipboard.writeText(location.href).then(()=>{alert('Link Copy Ho Gaya!'));}
+function copyLink(){navigator.clipboard.writeText(location.href).then(function(){alert('Link Copy Ho Gaya!');});}
 function newBill(){
-  localStorage.clear();
-  location.href = location.pathname + '?new=' + Date.now();
+localStorage.clear();
+location.href=location.pathname+'?new='+Date.now();
 }
 window.onload=function(){
-  let saved=localStorage.getItem('lastBill');
-  if(saved && location.search.includes('billing=1')){currentBill=JSON.parse(saved);showBill(currentBill);}
-}
+let saved=localStorage.getItem('lastBill');
+if(saved && location.search.includes('billing=1')){currentBill=JSON.parse(saved);showBill(currentBill);}
+};
 </script>
 </body>
 </html>

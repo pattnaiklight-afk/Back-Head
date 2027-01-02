@@ -6,5 +6,7 @@
 <p style="font-size:11px;color:#888">Password abhi ke liye 1234 hai - Baad me change karenge</p>
 </div>
 <script src="app.js"></script>
-<script>function login(){ if(document.getElementById('pass').value === (localStorage.getItem('dashPass')||'1234')) location.href='dashboard.html'; else alert('Galat Password!') }</script>
+<script>
+function login(){ doLogin(); }
+</script>
 </body></html>

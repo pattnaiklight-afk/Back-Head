@@ -1,43 +1,96 @@
 <!DOCTYPE html>
-<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BACK HEAD - Dashboard</title>
-<style>body{font-family:Arial;background:#f5f5f5;margin:0;padding:12px}.card{background:#fff;max-width:800px;margin:auto;padding:20px;border-radius:16px}h1{text-align:center;margin:0}p.sub{text-align:center;color:#666}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.stat{background:#111;color:#fff;padding:16px;border-radius:12px;text-align:center}.stat b{font-size:26px;display:block}button{width:100%;padding:15px;margin:7px 0;border:0;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer;text-align:left}.black{background:#111;color:#fff}.green{background:#25D366;color:#fff}.blue{background:#2196F3;color:#fff}.grey{background:#eee}small{font-weight:normal;font-size:13px;display:block;opacity:.8}select,input{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:10px;font-size:16px;box-sizing:border-box}table{width:100%;border-collapse:collapse;margin-top:10px}td,th{border:1px solid #ddd;padding:9px;font-size:14px;text-align:left}.badge{background:#FFD700;padding:3px 8px;border-radius:20px;font-weight:bold}</style></head>
-<body><div class="card"><h1>BACK HEAD 🏠</h1><p class="sub">Sab Kaam Yahi Se Hoga</p>
-<div class="grid"><div class="stat"><b id="totalBill">0</b>Total Bill</div><div class="stat"><b id="totalBox">0</b>Total Box</div><div class="stat"><b id="totalSale">Rs.0</b>Total Sale</div><div class="stat"><b id="totalPoint">0</b>Total Rewards</div></div>
-<button class="black" onclick="location.href='index.html?code=BILL-001&new='+Date.now()">➕ Naya Bill Banao<small>Customer ka naya bill banane ke liye</small></button>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BACK HEAD - AI Dashboard</title>
+<style>
+*{box-sizing:border-box}body{font-family:'Segoe UI',Arial;background:#0f0f1a;color:#fff;margin:0;padding:12px}
+.top{background:linear-gradient(135deg,#6a11cb,#2575fc);padding:20px;border-radius:20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.top h1{margin:0;font-size:28px;letter-spacing:1px}.top p{margin:5px 0 0;opacity:.85;font-size:13px}.top span{background:#FFD700;color:#111;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0}
+.card{background:#1e1e32;padding:16px;border-radius:18px;text-align:center;border:1px solid #333}
+.card b{font-size:24px;display:block}.card small{color:#aaa}.green b{color:#00ff88}.gold b{color:#FFD700}.blue b{color:#00d4ff}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mbtn{background:#1e1e32;border:1px solid #333;color:#fff;padding:20px 10px;border-radius:20px;font-size:16px;font-weight:bold;cursor:pointer;text-align:center}
+.mbtn small{display:block;font-weight:normal;color:#aaa;font-size:12px;margin-top:5px}.mbtn.active{background:linear-gradient(135deg,#6a11cb,#2575fc);border:0}
+.panel{display:none;background:#1e1e32;border-radius:20px;padding:18px;margin-top:14px;border:1px solid #333}
+.panel.show{display:block}
+input,select{width:100%;padding:14px;margin:7px 0;background:#0f0f1a;border:1px solid #333;color:#fff;border-radius:12px;font-size:15px}
+button{width:100%;padding:15px;margin:7px 0;border:0;border-radius:12px;font-size:15px;font-weight:bold;cursor:pointer}
+.btn-main{background:linear-gradient(135deg,#6a11cb,#2575fc);color:#fff}.btn-green{background:#00c853;color:#fff}.btn-dark{background:#333;color:#fff}
+table{width:100%;border-collapse:collapse;margin-top:10px}td,th{border-bottom:1px solid #333;padding:10px;font-size:13px;text-align:left}
+.scan-box{background:#0f0f1a;border:2px dashed #6a11cb;padding:20px;border-radius:16px;text-align:center;margin:10px 0}
+.badge{background:#FFD700;color:#111;padding:3px 9px;border-radius:20px;font-size:12px;font-weight:bold}
+</style></head>
+<body>
 
-<h3>🚚 Distributor Add Karo - Pan India</h3>
-<input id="distName" placeholder="Distributor Naam - Jaise Ramesh"><input id="distMobile" placeholder="Distributor Mobile"><input id="distState" placeholder="State - Jaise Maharashtra"><input id="distCity" placeholder="City - Jaise Vasai"><button class="green" onclick="addDist()">➕ Distributor Add Karo</button>
-<h3>🚚 Distributor List</h3><table><tr><th>Naam / Mobile</th><th>State - City</th></tr><tbody id="distList"></tbody></table>
+<div class="top"><h1>BACK HEAD ⚡</h1><p>AI Powered Business Dashboard</p><br><span>● LIVE SYSTEM</span></div>
 
-<h3>📅 Per Day Report - Sab Ek Jagah</h3>
-<input type="date" id="reportDate" onchange="renderAll()"><select id="distFilter" onchange="renderAll()"><option value="ALL">Sab Distributor</option></select>
-<div style="background:#111;color:#fff;padding:15px;border-radius:12px"><b>Us Din Ka Total:</b> <span id="dayBill">0</span> Bill | <span id="dayBox">0</span> Box | Sale: <span id="daySale">Rs.0</span> | Gift UPI Dena Hai: <span id="dayGift">Rs.0</span></div>
-<table><tr><th>Distributor</th><th>Shop / Location</th><th>Box / Paisa</th><th>Bill No.</th></tr><tbody id="dayList"></tbody></table>
-
-<h3>📍 Location Wise Customer + Rewards</h3>
-<select id="locFilter" onchange="renderAll()"><option value="ALL">Sab Location</option></select><input id="searchBox" placeholder="Shop naam ya Mobile se dhoondo..." oninput="renderAll()">
-<table><tr><th>Shop / Mobile</th><th>Location</th><th>Box</th><th>Rewards ⭐</th></tr><tbody id="custList"></tbody></table>
-
-<h3>🎁 Gift List - Box Scan Wala - ⏸️ ABHI BAND HAI</h3><p style="font-size:13px;color:#888">Gift Formula Fix Hai: 1-10=Rs.100, 11-20=Rs.50, 21-30=Rs.20, 31-40=Rs.10, 41-100=Rs.5, 101 se phir wahi. UPI Transfer ka tareeka BAAD me decide karenge.</p><table><tr><th>Kisne Jeeta</th><th>Box</th><th>Gift</th></tr><tbody id="giftList"></tbody></table>
-<button class="grey" onclick="if(confirm('Pakka sab delete karna hai?')){localStorage.clear();location.reload();}">🗑️ Sab Data Saaf Karo</button>
+<!-- MAIN SCREEN PE SIRF YE 3 FIGURE -->
+<div class="grid">
+<div class="card green"><b id="totalSale">Rs.0</b><small>Total Sales</small></div>
+<div class="card blue"><b id="totalBox">0</b><small>Total Box Sold</small></div>
+<div class="card gold"><b id="totalRevert">Rs.0</b><small>Revert / Gift Dena Hai</small></div>
 </div>
+<div class="grid" style="grid-template-columns:1fr 1fr">
+<div class="card"><b id="totalBill">0</b><small>Total Bills</small></div>
+<div class="card"><b id="todaySale">Rs.0</b><small>Aaj Ka Sale</small></div>
+</div>
+
+<!-- 4 BADE BUTTON -->
+<div class="menu">
+<div class="mbtn" onclick="openPanel('scanPanel',this)">📦<br>SCANNER<small>Inside + Outside</small></div>
+<div class="mbtn" onclick="openPanel('distPanel',this)">🚚<br>DISTRIBUTOR<small>Pan India Add</small></div>
+<div class="mbtn" onclick="openPanel('reportPanel',this)">📅<br>REPORT<small>Daily Report</small></div>
+<div class="mbtn" onclick="openPanel('custPanel',this)">👥<br>CUSTOMER<small>Location Wise</small></div>
+</div>
+<button class="btn-main" style="margin-top:12px" onclick="location.href='index.html?code=BILL-001&new='+Date.now()">➕ + NAYA BILL BANAO</button>
+
+<!-- 1. SCANNER PANEL -->
+<div id="scanPanel" class="panel">
+<h3>📦 Scanner - One Time Use Only</h3>
+<p style="font-size:13px;color:#aaa">1 se 10 number ek baar nikal gaya to dobara nahi niklega. Repeat = 0%</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<button class="btn-main" onclick="setScan('INSIDE')">📦 INSIDE<br><small>Box Ke Andar Wala</small></button>
+<button class="btn-green" onclick="setScan('OUTSIDE')">📦 OUTSIDE<br><small>Box Ke Bahar Wala</small></button>
+</div>
+<div class="scan-box"><p id="scanMode">Mode Chunno - Inside / Outside</p><input id="scanCode" placeholder="QR Code yaha scan karo / type karo"><button class="btn-main" onclick="doScan()">✅ SCAN VERIFY KARO</button><p id="scanResult" style="font-weight:bold"></p></div>
+<p style="font-size:12px;color:#888">Rule: Outside QR scan hua + Bill ban gaya = Us QR ka kaam khatam. Dobara Bill nahi banega.</p>
+</div>
+
+<!-- 2. DISTRIBUTOR PANEL -->
+<div id="distPanel" class="panel">
+<h3>🚚 Distributor - Pan India</h3>
+<input id="distName" placeholder="Distributor Naam"><input id="distMobile" placeholder="Mobile"><input id="distState" placeholder="State - Maharashtra"><input id="distCity" placeholder="City - Vasai"><button class="btn-green" onclick="addDist()">➕ Add Karo</button>
+<table><tr><th>Naam</th><th>State - City</th></tr><tbody id="distList"></tbody></table>
+</div>
+
+<!-- 3. REPORT PANEL -->
+<div id="reportPanel" class="panel">
+<h3>📅 Daily Report</h3><input type="date" id="reportDate" onchange="renderAll()"><select id="distFilter" onchange="renderAll()"><option value="ALL">Sab Distributor</option></select>
+<p><b>Us Din:</b> <span id="dayBill">0</span> Bill | <span id="dayBox">0</span> Box | Sale: <span id="daySale">Rs.0</span></p>
+<table><tr><th>Distributor</th><th>Shop</th><th>Box / Paisa</th></tr><tbody id="dayList"></tbody></table>
+</div>
+
+<!-- 4. CUSTOMER PANEL -->
+<div id="custPanel" class="panel">
+<h3>👥 Customer - Location Wise</h3><select id="locFilter" onchange="renderAll()"><option value="ALL">Sab Location</option></select><input id="searchBox" placeholder="Shop / Mobile se dhoondo..." oninput="renderAll()">
+<table><tr><th>Shop</th><th>Location</th><th>Box</th><th>Point</th></tr><tbody id="custList"></tbody></table>
+</div>
+
 <script>
-function addDist(){let n=document.getElementById('distName').value.trim(); let m=document.getElementById('distMobile').value.trim(); let s=document.getElementById('distState').value.trim(); let c=document.getElementById('distCity').value.trim(); if(!n){alert('Naam dalo');return;} let all=JSON.parse(localStorage.getItem('distributors')||'[]'); all.push({name:n,mobile:m,state:s,city:c}); localStorage.setItem('distributors',JSON.stringify(all)); alert(n+' Add Ho Gaya!'); location.reload();}
+let scanMode='';
+function openPanel(id,el){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show')); document.querySelectorAll('.mbtn').forEach(b=>b.classList.remove('active')); document.getElementById(id).classList.add('show'); el.classList.add('active');}
+function setScan(m){scanMode=m; document.getElementById('scanMode').innerText='Mode: '+m+' Scanner ON hai'; document.getElementById('scanResult').innerText='';}
+function doScan(){let code=document.getElementById('scanCode').value.trim(); if(!scanMode){alert('Pehle Inside ya Outside chunno');return;} if(!code){alert('Code scan karo');return;} let used=JSON.parse(localStorage.getItem('usedCodes')||'[]'); if(used.includes(scanMode+'-'+code)){document.getElementById('scanResult').innerText='❌ YE CODE PEHLE USE HO CHUKA HAI - REPEAT NAHI HOGA'; document.getElementById('scanResult').style.color='#ff5252'; return;} used.push(scanMode+'-'+code); localStorage.setItem('usedCodes',JSON.stringify(used)); document.getElementById('scanResult').innerText='✅ VERIFIED - One Time Use Done - Ab Dobara Nahi Chalega'; document.getElementById('scanResult').style.color='#00ff88'; document.getElementById('scanCode').value='';}
+function addDist(){let n=document.getElementById('distName').value.trim(); let m=document.getElementById('distMobile').value.trim(); let s=document.getElementById('distState').value.trim(); let c=document.getElementById('distCity').value.trim(); if(!n){alert('Naam dalo');return;} let all=JSON.parse(localStorage.getItem('distributors')||'[]'); all.push({name:n,mobile:m,state:s,city:c}); localStorage.setItem('distributors',JSON.stringify(all)); alert(n+' Add Ho Gaya!'); renderAll();}
 function renderAll(){
  let cust=JSON.parse(localStorage.getItem('customers')||'{}'); let bills=JSON.parse(localStorage.getItem('allBills')||'[]'); let gifts=JSON.parse(localStorage.getItem('giftWinners')||'[]');
- let box=0,sale=0,pts=0; bills.forEach(b=>{box+=b.boxes; sale+=b.total; pts+=b.boxes*10;});
- document.getElementById('totalBill').innerText=bills.length; document.getElementById('totalBox').innerText=box; document.getElementById('totalSale').innerText='Rs.'+sale; document.getElementById('totalPoint').innerText=pts;
- // Distributor list
- let dists=JSON.parse(localStorage.getItem('distributors')||'[]'); let dh=''; let dset={}; bills.forEach(b=>{if(b.distributor)dset[b.distributor]=1;}); dists.forEach(d=>{dh+='<tr><td><b>'+d.name+'</b><br>'+d.mobile+'</td><td>'+d.state+' - '+d.city+'</td></tr>';}); document.getElementById('distList').innerHTML=dh||'<tr><td colspan=2>Abhi koi Distributor nahi - Upar se add karo</td></tr>';
- let df=document.getElementById('distFilter'); if(df.options.length<=1){for(let d in dset){let o=document.createElement('option'); o.value=d; o.text=d; df.appendChild(o);}}
- // Location filter
+ let box=0,sale=0,todaySale=0; let today=new Date().toISOString().slice(0,10); bills.forEach(b=>{box+=b.boxes; sale+=b.total; if(b.dateISO==today) todaySale+=b.total;});
+ document.getElementById('totalSale').innerText='Rs.'+sale; document.getElementById('totalBox').innerText=box; document.getElementById('totalBill').innerText=bills.length; document.getElementById('todaySale').innerText='Rs.'+todaySale;
+ let tg=0; gifts.forEach(g=>{tg+=parseInt(String(g.gift).replace('Rs.',''))||0;}); document.getElementById('totalRevert').innerText='Rs.'+tg;
+ let dists=JSON.parse(localStorage.getItem('distributors')||'[]'); let dh=''; dists.forEach(d=>{dh+='<tr><td><b>'+d.name+'</b><br>'+d.mobile+'</td><td>'+d.state+' - '+d.city+'</td></tr>';}); document.getElementById('distList').innerHTML=dh||'<tr><td colspan=2>Koi Distributor nahi</td></tr>';
+ let df=document.getElementById('distFilter'); if(df.options.length<=1){let set={}; bills.forEach(b=>{if(b.distributor)set[b.distributor]=1;}); for(let d in set){let o=document.createElement('option'); o.value=d; o.text=d; df.appendChild(o);}}
  let locs={}; for(let m in cust){locs[(cust[m].address||'Pata Nahi').trim()]=1;} let lf=document.getElementById('locFilter'); if(lf.options.length<=1){for(let l in locs){let o=document.createElement('option'); o.value=l; o.text='📍 '+l; lf.appendChild(o);}}
- // Daily report
- let rd=document.getElementById('reportDate').value; let distF=document.getElementById('distFilter').value; let h2='',tb=0,tbBox=0,ts=0; bills.forEach(b=>{ if(rd && b.dateISO!==rd) return; if(distF!=='ALL' && b.distributor!==distF) return; tb++; tbBox+=b.boxes; ts+=b.total; h2+='<tr><td>'+(b.distributor||'-')+'</td><td><b>'+b.shop+'</b><br>📍 '+(b.address||'')+'</td><td>'+b.boxes+' Box<br>Rs.'+b.total+'</td><td>'+b.code+'</td></tr>';}); document.getElementById('dayBill').innerText=tb; document.getElementById('dayBox').innerText=tbBox; document.getElementById('daySale').innerText='Rs.'+ts; let tg=0; gifts.forEach(g=>{tg+=parseInt(String(g.gift).replace('Rs.',''))||0;}); document.getElementById('dayGift').innerText='Rs.'+tg; document.getElementById('dayList').innerHTML=h2||'<tr><td colspan=4>Is date pe koi Bill nahi</td></tr>';
- // Customer
- let f=document.getElementById('locFilter').value; let s=document.getElementById('searchBox').value.toLowerCase(); let h=''; for(let m in cust){let c=cust[m]; let loc=c.address||'Pata Nahi'; if(f!=='ALL'&&loc!==f)continue; if(s&&!(c.shop.toLowerCase().includes(s)||m.includes(s)))continue; let cb=0; bills.forEach(b=>{if(b.mobile==m)cb+=b.boxes;}); h+='<tr><td><b>'+c.shop+'</b><br>'+m+'<br>'+(c.owner||'')+'</td><td>📍 '+loc+'<br>'+(c.pin||'')+'</td><td>'+cb+' Box</td><td><span class="badge">⭐ '+(cb*10)+' Point</span></td></tr>';} document.getElementById('custList').innerHTML=h||'<tr><td colspan=4>Koi customer nahi</td></tr>';
- // Gift
- let gh=''; gifts.forEach(g=>{gh+='<tr><td><b>'+g.shop+'</b><br>'+g.mobile+'</td><td>'+g.box+'</td><td>🎁 '+g.gift+'</td></tr>';}); document.getElementById('giftList').innerHTML=gh||'<tr><td colspan=3>Abhi kisi ne Gift nahi jeeta - Scanner Band Hai</td></tr>';
+ let rd=document.getElementById('reportDate').value; let distF=document.getElementById('distFilter').value; let h2='',tb=0,tbBox=0,ts=0; bills.forEach(b=>{ if(rd && b.dateISO!==rd) return; if(distF!=='ALL' && b.distributor!==distF) return; tb++; tbBox+=b.boxes; ts+=b.total; h2+='<tr><td>'+(b.distributor||'-')+'</td><td><b>'+b.shop+'</b><br>'+(b.address||'')+'</td><td>'+b.boxes+' Box<br>Rs.'+b.total+'</td></tr>';}); document.getElementById('dayBill').innerText=tb; document.getElementById('dayBox').innerText=tbBox; document.getElementById('daySale').innerText='Rs.'+ts; document.getElementById('dayList').innerHTML=h2||'<tr><td colspan=3>Koi Bill nahi</td></tr>';
+ let f=document.getElementById('locFilter').value; let s=document.getElementById('searchBox').value.toLowerCase(); let h=''; for(let m in cust){let c=cust[m]; let loc=c.address||'Pata Nahi'; if(f!=='ALL'&&loc!==f)continue; if(s&&!(c.shop.toLowerCase().includes(s)||m.includes(s)))continue; let cb=0; bills.forEach(b=>{if(b.mobile==m)cb+=b.boxes;}); h+='<tr><td><b>'+c.shop+'</b><br>'+m+'</td><td>📍 '+loc+'</td><td>'+cb+' Box</td><td><span class="badge">⭐ '+(cb*10)+'</span></td></tr>';} document.getElementById('custList').innerHTML=h||'<tr><td colspan=4>Koi customer nahi</td></tr>';
 }
 document.getElementById('reportDate').value=new Date().toISOString().slice(0,10); renderAll();
 </script></body></html>

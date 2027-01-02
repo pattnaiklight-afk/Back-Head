@@ -1,146 +1,41 @@
 <!DOCTYPE html>
-<html lang="hi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BACK HEAD - Billing</title>
-<style>
-body{font-family:Arial,sans-serif;background:#f5f5f5;margin:0;padding:15px}
-.card{background:#fff;max-width:650px;margin:auto;padding:25px;border-radius:14px}
-h1{text-align:center;margin:0}
-p.sub{text-align:center}
-input{width:100%;padding:14px;margin:8px 0;border:1px solid #ddd;border-radius:10px;font-size:16px;box-sizing:border-box}
-button{width:100%;padding:15px;margin:7px 0;border:0;border-radius:10px;font-size:16px;cursor:pointer;font-weight:bold}
-.black{background:#111;color:#fff}
-.green{background:#25D366;color:#fff}
-.grey{background:#eee}
-.bill{border:1px dashed #999;padding:18px;margin-top:15px;border-radius:12px;line-height:1.6}
-.right{text-align:right}
-.qr{text-align:center}
-.qr img{width:180px;height:180px}
-@media print{button{display:none !important}#formBox{display:none !important}body{background:#fff;padding:0}.card{padding:0}.bill{border:none}}
-</style>
-</head>
-<body>
-<div class="card">
-<h1>BACK HEAD - Billing</h1>
-<p class="sub" id="qrCode">Billing QR: BILL-001</p>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BACK HEAD - Billing</title>
+<style>body{font-family:Arial;background:#f5f5f5;margin:0;padding:15px}.card{background:#fff;max-width:650px;margin:auto;padding:25px;border-radius:14px}h1{text-align:center;margin:0}p.sub{text-align:center}input,select{width:100%;padding:14px;margin:8px 0;border:1px solid #ddd;border-radius:10px;font-size:16px;box-sizing:border-box}button{width:100%;padding:15px;margin:7px 0;border:0;border-radius:10px;font-size:16px;cursor:pointer;font-weight:bold}.black{background:#111;color:#fff}.green{background:#25D366;color:#fff}.grey{background:#eee}.bill{border:1px dashed #999;padding:18px;margin-top:15px;border-radius:12px;line-height:1.6}.right{text-align:right}.qr{text-align:center}.qr img{width:180px;height:180px}@media print{button{display:none!important}#formBox{display:none!important}body{background:#fff;padding:0}.card{padding:0}.bill{border:none}}</style></head>
+<body><div class="card"><h1>BACK HEAD - Billing</h1><p class="sub" id="qrCode">Billing QR: BILL-001</p>
 <div id="formBox">
-<input id="shopMobile" placeholder="Shop Mobile (10 digit) *" maxlength="10" autocomplete="off" oninput="autoFill()">
-<input id="shopName" placeholder="Shop Ka Naam *" autocomplete="off">
-<input id="ownerName" placeholder="Owner Ka Naam" autocomplete="off">
-<input id="shopAddress" placeholder="Shop Address" autocomplete="off">
-<input id="pincode" placeholder="Pincode" autocomplete="off">
-<input id="shopGst" placeholder="Shop GST (Ho to)" autocomplete="off">
+<select id="distName"><option value="">Distributor Chunno *</option></select>
+<input id="shopMobile" placeholder="Shop Mobile (10 digit) *" maxlength="10" oninput="autoFill()">
+<input id="shopName" placeholder="Shop Ka Naam *">
+<input id="ownerName" placeholder="Owner Ka Naam">
+<input id="shopAddress" placeholder="Location - Jaise Vasai, Virar">
+<input id="pincode" placeholder="Pincode">
+<input id="shopGst" placeholder="Shop GST (Ho to)">
 <input id="boxes" type="number" placeholder="Kitne Box?">
 <p style="text-align:center;font-weight:bold">1 Box = Rs.540 Tax Included</p>
 <button class="black" onclick="makeBill()">Bill Banao</button>
+<button class="grey" onclick="location.href='dashboard.html'">🏠 Dashboard Pe Jao</button>
 </div>
-<div id="billBox" style="display:none">
-<div class="bill">
-<h2 style="margin:0;text-align:center">BACK HEAD</h2>
-<p style="text-align:center;margin:2px">Santosh elt, Vasai | GSTIN: 27ABFFM3929L1ZF</p>
-<hr>
-<p><b id="billNo"></b> | <span id="billDate"></span></p>
-<p><b>Shop:</b> <span id="bShop"></span><br><b>Owner:</b> <span id="bOwner"></span><br><b>Mobile:</b> <span id="bMobile"></span><br><b>Address:</b> <span id="bAddress"></span> - <span id="bPin"></span><br><b>Shop GST:</b> <span id="bGst"></span></p>
-<hr>
+<div id="billBox" style="display:none"><div class="bill">
+<h2 style="margin:0;text-align:center">BACK HEAD</h2><p style="text-align:center;margin:2px">Santosh elt, Vasai | GSTIN: 27ABFFM3929L1ZF</p><hr>
+<p><b id="billNo"></b> | <span id="billDate"></span><br><b>Distributor:</b> <span id="bDist"></span></p>
+<p><b>Shop:</b> <span id="bShop"></span><br><b>Owner:</b> <span id="bOwner"></span><br><b>Mobile:</b> <span id="bMobile"></span><br><b>Location:</b> <span id="bAddress"></span> - <span id="bPin"></span><br><b>Shop GST:</b> <span id="bGst"></span></p><hr>
 <p><b>Item:</b> Standoff Box (36 Pc) | <b>Box:</b> <span id="bBoxes"></span> | <b>Rate:</b> Rs.540 Tax Included</p>
 <p class="right">Taxable: Rs.<span id="bTaxable"></span><br>CGST 9%: Rs.<span id="bCgst"></span><br>SGST 9%: Rs.<span id="bSgst"></span><br><b>Grand Total: Rs.<span id="bTotal"></span></b></p>
-<div class="qr"><img id="qrImg"><p>Scan karke Payment Karein<br><b>UPI: 9960451827@okbizaxis</b></p></div>
-<p style="text-align:center">Thank You! Visit Again - Rewards Point Added</p>
-</div>
-<div id="shareButtons"></div>
-</div>
-</div>
+<div class="qr"><img id="qrImg"><p>Scan karke Payment Karein</p></div>
+<p style="text-align:center">Thank You! Visit Again - Rewards Point Added</p></div>
+<div id="shareButtons"></div></div></div>
 <script>
-let params = new URLSearchParams(location.search);
-let isCustomer = params.get('bill') ? true : false;
-let code = params.get('code') || 'BILL-001';
-document.getElementById('qrCode').innerText = 'Billing QR: ' + code;
-let currentBill = null;
-function autoFill(){
-  let mob = document.getElementById('shopMobile').value.trim();
-  if(mob.length == 10){
-    let all = JSON.parse(localStorage.getItem('customers') || '{}');
-    if(all[mob]){
-      let c = all[mob];
-      document.getElementById('shopName').value = c.shop || '';
-      document.getElementById('ownerName').value = c.owner || '';
-      document.getElementById('shopAddress').value = c.address || '';
-      document.getElementById('pincode').value = c.pin || '';
-      document.getElementById('shopGst').value = c.gst || '';
-      alert('Purana Customer Mil Gaya! Details Bhar Gaye');
-    }
-  }
-}
-function getBillLink(b){
-  let data = btoa(unescape(encodeURIComponent(JSON.stringify(b))));
-  return location.origin + location.pathname + '?bill=' + data;
-}
-function makeBill(){
-  let mobile = document.getElementById('shopMobile').value.trim();
-  let shop = document.getElementById('shopName').value.trim();
-  let owner = document.getElementById('ownerName').value.trim();
-  let address = document.getElementById('shopAddress').value.trim();
-  let pin = document.getElementById('pincode').value.trim();
-  let gst = document.getElementById('shopGst').value.trim();
-  let boxes = parseFloat(document.getElementById('boxes').value) || 0;
-  if(mobile.length != 10){ alert('Shop Mobile 10 digit dalo'); return; }
-  if(!shop){ alert('Shop Ka Naam dalo'); return; }
-  if(boxes <= 0){ alert('Kitne Box dalo'); return; }
-  let total = boxes * 540;
-  let taxable = total / 1.18;
-  let cgst = taxable * 0.09;
-  let sgst = taxable * 0.09;
-  currentBill = {mobile:mobile, shop:shop, owner:owner, address:address, pin:pin, gst:gst, boxes:boxes, total:total, taxable:taxable, cgst:cgst, sgst:sgst, code:'BH-'+code, date:new Date().toLocaleDateString('en-IN')};
-  let all = JSON.parse(localStorage.getItem('customers') || '{}');
-  all[mobile] = {shop:shop, owner:owner, address:address, pin:pin, gst:gst};
-  localStorage.setItem('customers', JSON.stringify(all));
-  showBill(currentBill);
-}
-function showBill(b){
-  document.getElementById('formBox').style.display = 'none';
-  document.getElementById('billBox').style.display = 'block';
-  if(isCustomer){
-    document.getElementById('shareButtons').innerHTML = '<button class="black" onclick="window.print()">⬇️ Download PDF / Print</button>';
-  } else {
-    document.getElementById('shareButtons').innerHTML = '<button class="green" onclick="sendWhatsApp()">📱 Customer Ke WhatsApp Pe Bill Bhejo</button><button class="grey" onclick="copyLink()">🔗 Bill Link Copy Karo</button><button class="black" onclick="window.print()">⬇️ Download PDF / Print</button><button class="grey" onclick="newBill()">➕ Naya Bill Banao</button>';
-  }
-  document.getElementById('billNo').innerText = 'Bill No: ' + b.code;
-  document.getElementById('billDate').innerText = 'Date: ' + (b.date || new Date().toLocaleDateString('en-IN'));
-  document.getElementById('bShop').innerText = b.shop;
-  document.getElementById('bOwner').innerText = b.owner || '-';
-  document.getElementById('bMobile').innerText = b.mobile;
-  document.getElementById('bAddress').innerText = b.address || '-';
-  document.getElementById('bPin').innerText = b.pin || '';
-  document.getElementById('bGst').innerText = b.gst || '-';
-  document.getElementById('bBoxes').innerText = b.boxes;
-  document.getElementById('bTaxable').innerText = b.taxable.toFixed(2);
-  document.getElementById('bCgst').innerText = b.cgst.toFixed(2);
-  document.getElementById('bSgst').innerText = b.sgst.toFixed(2);
-  document.getElementById('bTotal').innerText = b.total;
-  let upi = 'upi://pay?pa=9960451827@okbizaxis&pn=BACK%20HEAD&am=' + b.total + '&cu=INR&tn=' + b.code;
-  document.getElementById('qrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=' + encodeURIComponent(upi);
-}
-function sendWhatsApp(){
-  if(!currentBill){ alert('Pehle Bill Banao'); return; }
-  let billLink = getBillLink(currentBill);
-  let msg = 'Namaste ' + currentBill.shop + ' 🙏\nBACK HEAD Bill: ' + currentBill.code + '\nTotal: Rs.' + currentBill.total + '\nBill Dekhne / Download Karne Ke Liye Link Kholo:\n' + billLink;
-  window.open('https://wa.me/91' + currentBill.mobile + '?text=' + encodeURIComponent(msg), '_blank');
-}
-function copyLink(){
-  if(!currentBill){ alert('Pehle Bill Banao'); return; }
-  navigator.clipboard.writeText(getBillLink(currentBill)).then(function(){ alert('Bill Link Copy Ho Gaya!'); });
-}
-function newBill(){
-  location.href = location.pathname + '?code=' + code + '&new=' + Date.now();
-}
-window.onload = function(){
-  let billParam = params.get('bill');
-  if(billParam){
-    try{ currentBill = JSON.parse(decodeURIComponent(escape(atob(billParam)))); showBill(currentBill); return; }catch(e){}
-  }
-};
-</script>
-</body>
-</html>
+let params=new URLSearchParams(location.search); let isCustomer=params.get('bill')?true:false; let code=params.get('code')||'BILL-001';
+document.getElementById('qrCode').innerText='Billing QR: '+code;
+let dists=JSON.parse(localStorage.getItem('distributors')||'[]');
+let sel=document.getElementById('distName'); dists.forEach(d=>{let o=document.createElement('option'); o.value=d.name; o.text=d.name+' - '+d.city; sel.appendChild(o);});
+let currentBill=null;
+function autoFill(){let mob=document.getElementById('shopMobile').value.trim(); if(mob.length==10){let all=JSON.parse(localStorage.getItem('customers')||'{}'); if(all[mob]){let c=all[mob]; document.getElementById('shopName').value=c.shop||''; document.getElementById('ownerName').value=c.owner||''; document.getElementById('shopAddress').value=c.address||''; document.getElementById('pincode').value=c.pin||''; document.getElementById('shopGst').value=c.gst||''; alert('Purana Customer Mil Gaya!');}}}
+function getBillLink(b){return location.origin+location.pathname+'?bill='+btoa(unescape(encodeURIComponent(JSON.stringify(b))));}
+function makeBill(){let dist=document.getElementById('distName').value; let mobile=document.getElementById('shopMobile').value.trim(); let shop=document.getElementById('shopName').value.trim(); let owner=document.getElementById('ownerName').value.trim(); let address=document.getElementById('shopAddress').value.trim(); let pin=document.getElementById('pincode').value.trim(); let gst=document.getElementById('shopGst').value.trim(); let boxes=parseFloat(document.getElementById('boxes').value)||0; if(!dist){alert('Distributor Chunno');return;} if(mobile.length!=10){alert('Mobile 10 digit dalo');return;} if(!shop){alert('Shop Naam dalo');return;} if(boxes<=0){alert('Box dalo');return;} let total=boxes*540; let taxable=total/1.18; let cgst=taxable*0.09; let sgst=taxable*0.09; currentBill={distributor:dist,mobile,shop,owner,address,pin,gst,boxes,total,taxable,cgst,sgst,code:'BH-'+code,date:new Date().toLocaleDateString('en-IN'),dateISO:new Date().toISOString().slice(0,10)}; let all=JSON.parse(localStorage.getItem('customers')||'{}'); all[mobile]={shop,owner,address,pin,gst}; localStorage.setItem('customers',JSON.stringify(all)); let bills=JSON.parse(localStorage.getItem('allBills')||'[]'); bills.push(currentBill); localStorage.setItem('allBills',JSON.stringify(bills)); showBill(currentBill);}
+function showBill(b){document.getElementById('formBox').style.display='none'; document.getElementById('billBox').style.display='block'; if(isCustomer){document.getElementById('shareButtons').innerHTML='<button class="black" onclick="window.print()">⬇️ Download PDF / Print</button>';}else{document.getElementById('shareButtons').innerHTML='<button class="green" onclick="sendWhatsApp()">📱 Customer Ke WhatsApp Pe Bhejo</button><button class="grey" onclick="copyLink()">🔗 Bill Link Copy Karo</button><button class="black" onclick="window.print()">⬇️ Download PDF / Print</button><button class="grey" onclick="newBill()">➕ Naya Bill Banao</button>';} document.getElementById('billNo').innerText='Bill No: '+b.code; document.getElementById('billDate').innerText='Date: '+(b.date||''); document.getElementById('bDist').innerText=b.distributor||'-'; document.getElementById('bShop').innerText=b.shop; document.getElementById('bOwner').innerText=b.owner||'-'; document.getElementById('bMobile').innerText=b.mobile; document.getElementById('bAddress').innerText=b.address||'-'; document.getElementById('bPin').innerText=b.pin||''; document.getElementById('bGst').innerText=b.gst||'-'; document.getElementById('bBoxes').innerText=b.boxes; document.getElementById('bTaxable').innerText=b.taxable.toFixed(2); document.getElementById('bCgst').innerText=b.cgst.toFixed(2); document.getElementById('bSgst').innerText=b.sgst.toFixed(2); document.getElementById('bTotal').innerText=b.total; document.getElementById('qrImg').src='https://api.qrserver.com/v1/create-qr-code/?size=180x180&data='+encodeURIComponent('upi://pay?pa=9960451827@okbizaxis&pn=BACK%20HEAD&am='+b.total+'&cu=INR&tn='+b.code);}
+function sendWhatsApp(){if(!currentBill)return; let l=getBillLink(currentBill); let msg='Namaste '+currentBill.shop+' 🙏\nBACK HEAD Bill: '+currentBill.code+'\nTotal: Rs.'+currentBill.total+'\nBill Link:\n'+l; window.open('https://wa.me/91'+currentBill.mobile+'?text='+encodeURIComponent(msg),'_blank');}
+function copyLink(){if(!currentBill)return; navigator.clipboard.writeText(getBillLink(currentBill)).then(()=>alert('Bill Link Copy Ho Gaya!'));}
+function newBill(){location.href=location.pathname+'?code='+code+'&new='+Date.now();}
+window.onload=function(){let bp=params.get('bill'); if(bp){try{currentBill=JSON.parse(decodeURIComponent(escape(atob(bp)))); showBill(currentBill);}catch(e){}}};
+</script></body></html>
